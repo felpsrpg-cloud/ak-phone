@@ -21,7 +21,7 @@
   });
 
   Object.assign(APPS, {
-    browser: { n: "Chrome", i: "chrome", c: "#4285f4" },
+    browser: { n: "Chrome", i: "globe", c: "#4285f4" },
     store: { n: "Play Store", i: "play", c: "#18a879" },
     settings: { n: "Configurações", i: "settings", c: "#777985" },
     phone: { n: "Telefone", i: "phone", c: "#2f9b62" },
@@ -37,13 +37,13 @@
     files: { n: "Arquivos", i: "folder", c: "#548edb" },
     assistant: { n: "Assistente", i: "sparkles", c: "#7771d9" },
     music: { n: "Spotify", i: "music-2", c: "#1db954" },
-    videos: { n: "YouTube", i: "youtube", c: "#ed2525" },
+    videos: { n: "YouTube", i: "play", c: "#ed2525" },
     device: { n: "Sobre o aparelho", i: "smartphone", c: "#66717c" },
     qr: { n: "Leitor QR", i: "qr-code", c: "#3a936c" },
     speed: { n: "Internet", i: "gauge", c: "#368cc0" },
     instagram: { n: "Instagram", i: "instagram", c: "#d64b83" },
     tiktok: { n: "TikTok", i: "music-2", c: "#17171b" },
-    twitch: { n: "Twitch", i: "twitch", c: "#9146ff" },
+    twitch: { n: "Twitch", i: "gamepad-2", c: "#9146ff" },
     shopee: { n: "Shopee", i: "shopping-bag", c: "#ee4d2d" },
     netflix: { n: "Netflix", i: "clapperboard", c: "#e50914" },
     discord: { n: "Discord", i: "messages-square", c: "#5865f2" },
@@ -63,9 +63,11 @@
     gmail: ["Caixa de entrada", "Enviados", "Rascunhos", "Arquivados"],
     telegram: ["Conversas", "Contatos", "Arquivadas"],
     reddit: ["Perfil", "Publicações", "Comentários", "Salvos"],
-    pinterest: ["Perfil", "Pastas", "Salvos"]
+    pinterest: ["Perfil", "Pastas", "Salvos"],
+    music: ["Perfil", "Playlists", "Ouvidas recentemente", "Curtidas"],
+    videos: ["Canal", "Vídeos", "Playlists", "Histórico", "Assistir mais tarde"]
   };
-  const profileTab = { instagram: 0, tiktok: 0, twitch: 0, netflix: 0, reddit: 0, pinterest: 0, shopee: 0 };
+  const profileTab = { instagram: 0, tiktok: 0, twitch: 0, netflix: 0, reddit: 0, pinterest: 0, shopee: 0, music: 0, videos: 0 };
 
   function createExploreApp(id) {
     const title = APPS[id].n;
