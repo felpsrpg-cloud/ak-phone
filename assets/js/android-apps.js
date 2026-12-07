@@ -337,7 +337,7 @@
       setMedia({ title: c.t, sub: c.s, icon: radio ? "radio" : "music", color: c.c, playing: playing(), toggle, next: radio ? null : next, prev: radio ? null : prev });
       if ("mediaSession" in navigator && !radio) {
         try {
-          navigator.mediaSession.metadata = new MediaMetadata({ title: c.t, artist: "AK Phone", album: "Anek Kumar portfolio", artwork: [{ src: "assets/img/og-image.png", sizes: "1200x630", type: "image/png" }] });
+          navigator.mediaSession.metadata = new MediaMetadata({ title: c.t, artist: "AK Phone", album: "Lipe Android", artwork: [{ src: "assets/img/og-image.png", sizes: "1200x630", type: "image/png" }] });
           navigator.mediaSession.setActionHandler("play", toggle); navigator.mediaSession.setActionHandler("pause", toggle);
           navigator.mediaSession.setActionHandler("nexttrack", next); navigator.mediaSession.setActionHandler("previoustrack", prev);
         } catch (e) {}
