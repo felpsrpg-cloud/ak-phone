@@ -1,0 +1,50 @@
+/* Lipe Android: a standalone phone, always framed on every screen. */
+:root {
+  color-scheme: dark;
+  --bg: #101015;
+  --surface: #19191f;
+  --label: #f4f1f7;
+  --label-2: #aaa5b2;
+  --label-3: #77717f;
+  --sep: rgba(255,255,255,.12);
+  --ink: #c46bff;
+  --blue: #8b7bff;
+}
+html, body { min-height: 100%; margin: 0; background: #101015; }
+body {
+  min-height: 100svh; display: grid; place-items: center; padding: 28px 16px;
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at 50% 42%, rgba(117,74,150,.20), transparent 48%),
+              radial-gradient(ellipse at 50% 100%, rgba(41,48,86,.20), transparent 55%), #101015;
+  color: var(--label);
+}
+.lipe-stage { width: min(100%, 380px); margin: auto; display: grid; place-items: center; }
+.droid-wrap { --s: 1; width: 100%; max-width: 380px; height: calc(800px * var(--s)); justify-self: center; position: relative; }
+.droid {
+  border-radius: 52px; background: #17171c;
+  box-shadow: inset 0 0 0 2px #44424c, inset 0 0 0 5px #09090c,
+              0 34px 90px -28px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.06);
+}
+.droid__screen { border-radius: 42px; }
+.droid__key { background: #4b4853; }
+.droid__key:hover { background: #77717f; }
+.droid__screen .dboot__logo { background: linear-gradient(135deg,#a66bff,#ee78b9); }
+.lipe-profile { display: grid; justify-items: center; gap: 7px; padding: 26px 18px 20px; text-align: center; }
+.lipe-avatar {
+  width: 82px; height: 82px; display: grid; place-items: center; border-radius: 50%;
+  background: linear-gradient(145deg,#a46cff,#e17db5); color: #fff;
+  font: 700 34px/1 "Bricolage Grotesque",sans-serif; box-shadow: 0 8px 28px rgba(166,108,255,.24);
+}
+.lipe-profile h3 { margin: 5px 0 0; font-size: 20px; font-weight: 650; }
+.lipe-profile p { color: var(--pm); font-size: 13px; }
+.lipe-app-tabs { display: flex; gap: 6px; padding: 0 12px 12px; overflow-x: auto; scrollbar-width: none; flex: none; }
+.lipe-app-tabs::-webkit-scrollbar { display: none; }
+.lipe-app-tabs button { flex: none; padding: 8px 12px; border-radius: 18px; background: var(--ps2); color: var(--pm); font-size: 12px; }
+.lipe-app-tabs button.is-on { background: color-mix(in srgb,var(--pa) 28%,var(--ps)); color: var(--pt); font-weight: 600; }
+.lipe-empty { min-height: 260px; display: grid; align-content: center; justify-items: center; gap: 10px; padding: 24px; text-align: center; color: var(--pm); }
+.lipe-empty svg { width: 30px; height: 30px; opacity: .7; }
+.lipe-empty b { color: var(--pt); font-size: 15px; }
+.lipe-empty span { max-width: 230px; font-size: 12.5px; line-height: 1.5; }
+@media (max-width: 420px) { body { padding: 18px 12px; } .lipe-stage { width: min(100%, 380px); } }
+@media (max-height: 760px) and (min-width: 421px) { body { place-items: start center; } }
+@media (prefers-reduced-motion: reduce) { .droid__screen *, .droid__screen *::before { animation: none !important; transition: none !important; } }
