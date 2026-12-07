@@ -1,5 +1,5 @@
 /* =========================================================
-   AK Phone: an Android-style phone simulator, built in plain
+   Lipe Android: an Android-style phone simulator, built in plain
    HTML/CSS/JS. Lock screen, status bar, notification shade with
    quick settings, home screen with a folder, app drawer, recents,
    back/home/recents navigation, side keys, and working apps:
@@ -111,7 +111,7 @@
     <div class="dpower" id="dPower" hidden><div class="dpower__box" id="dPowerBox"></div></div>
     <div class="dsos" id="dSos" hidden><div class="dsos__in">${ic("siren")}<b>Emergency</b><p>This phone is a simulator and can't call anyone. In a real emergency, call <strong>112</strong> from your own phone.</p><div class="dsos__info"><small>Phone owner</small><span>Lipe · aparelho fictício</span></div><button type="button" class="dsos__close" data-sos-close>Close</button></div></div>
     <div class="dchg" id="dChg" hidden><div class="dchg__ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="dchg__arc" cx="60" cy="60" r="52"/></svg><b id="dChgPct">0%</b></div><span>${ic("zap")}Charging</span></div>
-    <div class="dboot" id="dBoot" hidden><div class="dboot__logo">AK</div><div class="dboot__bar"><i></i></div><small>AK Phone</small></div>
+    <div class="dboot" id="dBoot" hidden><div class="dboot__logo">AK</div><div class="dboot__bar"><i></i></div><small>Lipe Android</small></div>
     <div class="doff" id="dOff" hidden></div>
     <nav class="dnav" aria-label="Phone navigation">
       <button type="button" data-nav="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5 7 12l9 7z"/></svg></button>
@@ -579,7 +579,7 @@
           .concat(Object.keys(SITES).map((k) => ({ id: "site:" + k, n: SITES[k].full, i: SITES[k].i, c: SITES[k].c, cat: "Website", d: SITES[k].d, shot: SITES[k].shot })));
         const x = all.find((a) => a.id === detail) || it;
         el.innerHTML = bar(x.n) + `<div class="dapp-body dst__detail">
-          <div class="dst__head"><span class="dapp__ic dst__big" style="--c:${x.c}">${ic(x.i)}</span><div><b>${esc(x.n)}</b><span>Anek Kumar</span><small>${x.cat}</small></div></div>
+          <div class="dst__head"><span class="dapp__ic dst__big" style="--c:${x.c}">${ic(x.i)}</span><div><b>${esc(x.n)}</b><span>Lipe</span><small>${x.cat}</small></div></div>
           <div class="dst__act">${btn(x)}</div>
           ${x.shot ? `<div class="dst__shots"><img src="${x.shot}" alt="Screenshot of ${esc(x.n)}" loading="lazy"></div>` : `<div class="dst__shots dst__shots--game" style="--c:${x.c}">${ic(x.i)}</div>`}
           <h5>About this ${x.cat === "Game" ? "game" : "website"}</h5><p>${esc(x.d)}</p>
@@ -589,7 +589,7 @@
         el.innerHTML = `<header class="dbar dbar--store"><span class="dst__logo">${ic("shopping-bag")}</span><h4>Store</h4></header>
           <div class="dst__tabs" role="tablist"><button type="button" role="tab" data-st-tab="games" class="${tab === "games" ? "is-on" : ""}">Games</button><button type="button" role="tab" data-st-tab="apps" class="${tab === "apps" ? "is-on" : ""}">My websites</button></div>
           <div class="dapp-body"><p class="dst__note">${tab === "games" ? "Games I made for this phone. Install one and it appears on the home screen." : "Websites I built. Open one to see it on this phone."}</p>
-          <ul class="dst__list">${items().map((it) => `<li><button type="button" class="dst__row" data-st-detail="${it.id}"><span class="dapp__ic" style="--c:${it.c}">${ic(it.i)}</span><span class="dst__tx"><b>${esc(it.n)}</b><small>${it.cat} · Anek Kumar</small></span></button>${btn(it)}</li>`).join("")}</ul></div>`;
+          <ul class="dst__list">${items().map((it) => `<li><button type="button" class="dst__row" data-st-detail="${it.id}"><span class="dapp__ic" style="--c:${it.c}">${ic(it.i)}</span><span class="dst__tx"><b>${esc(it.n)}</b><small>${it.cat} · Lipe</small></span></button>${btn(it)}</li>`).join("")}</ul></div>`;
       }
       icons();
     };
@@ -630,13 +630,13 @@
           ${row("battery", "battery-medium", "Battery", battery.level + "%" + (battery.charging ? ", charging" : ""))}
           ${row("apps", "layout-grid", "Apps", Object.keys(APPS).filter(isInstalled).length + " apps")}
           ${row("system", "keyboard", "System", "Keyboard, vibration, assistant voice")}
-          ${row("about", "smartphone", "About phone", "AK Phone")}
+          ${row("about", "smartphone", "Sobre o aparelho", "Lipe Android")}
         </ul></div>`;
       } else if (page === "net") {
         el.innerHTML = bar("Network & internet") + `<div class="dapp-body"><ul class="dset">${sw("wifi", S.wifi && !S.air, "Wi-Fi", "Uses your real internet connection")}${sw("air", S.air, "Airplane mode", "Turns off the internet inside this phone")}</ul>
           <h5 class="dset__h">Your real connection</h5>${info("Status", navigator.onLine ? "Online" : "Offline")}${conn.effectiveType ? info("Network type", conn.effectiveType.toUpperCase()) : ""}${conn.downlink ? info("Speed estimate", conn.downlink + " Mbps") : ""}</div>`;
       } else if (page === "dev") {
-        el.innerHTML = bar("Connected devices") + `<div class="dapp-body"><ul class="dset">${sw("bt", S.bt && !S.air, "Bluetooth", S.air ? "Off in Airplane mode" : "Visible as AK Phone")}</ul></div>`;
+        el.innerHTML = bar("Connected devices") + `<div class="dapp-body"><ul class="dset">${sw("bt", S.bt && !S.air, "Bluetooth", S.air ? "Off in Airplane mode" : "Visível como Lipe Android")}</ul></div>`;
       } else if (page === "display") {
         el.innerHTML = bar("Display") + `<div class="dapp-body"><ul class="dset">${sw("theme", S.theme === "dark", "Dark theme", "Apps, menus and quick settings")}</ul>
           <h5 class="dset__h">Brightness</h5><input class="dset__range" type="range" min="25" max="100" value="${S.bright}" data-set-range="bright" aria-label="Brightness">
@@ -681,7 +681,7 @@
     const DTMF = { 1: [697, 1209], 2: [697, 1336], 3: [697, 1477], 4: [770, 1209], 5: [770, 1336], 6: [770, 1477], 7: [852, 1209], 8: [852, 1336], 9: [852, 1477], "*": [941, 1209], 0: [941, 1336], "#": [941, 1477] };
     const draw = () => {
       if (calling) {
-        el.innerHTML = `<div class="dcall"><span class="dcall__av">${num === "+91 95188 48804" ? "AK" : ic("user")}</span><b>${num === "+91 95188 48804" ? "Anek Kumar" : esc(num)}</b><small>Calling… (simulated)</small>
+        el.innerHTML = `<div class="dcall"><span class="dcall__av">${num === "" ? "AK" : ic("user")}</span><b>${num === "+91 95188 48804" ? "Lipe" : esc(num)}</b><small>Calling… (simulated)</small>
           <a class="dcall__real" href="tel:${esc(num.replace(/\s/g, ""))}">${ic("phone-outgoing")}Call for real from your device</a>
           <button type="button" class="dcall__end" data-ph-end aria-label="End call">${ic("phone-off")}</button></div>`;
       } else if (tab === "keys") {
@@ -690,7 +690,7 @@
           <div class="dph__row"><span></span><button type="button" class="dph__call" data-ph-call aria-label="Call">${ic("phone")}</button><button type="button" class="dph__del" data-ph-del aria-label="Delete">${ic("delete")}</button></div></div>` + tabs();
       } else {
         el.innerHTML = `<div class="dapp-body"><h4 class="dapp-h">Contacts</h4><div class="dct"><span class="dct__av">AK</span><b>Anek Kumar</b><small>Full Stack Developer &amp; Digital Marketer · Noida</small>
-          <div class="dct__acts"><a href="tel:+919518848804">${ic("phone")}Call</a><a href="https://wa.me/919518848804" target="_blank" rel="noopener">${ic("message-circle")}WhatsApp</a><a href="mailto:anekkumar9518@gmail.com">${ic("mail")}Email</a></div>
+          <div class="dct__acts"><a href="">${ic("phone")}Call</a><a href="" target="_blank" rel="noopener">${ic("message-circle")}WhatsApp</a><a href="mailto:">${ic("mail")}Email</a></div>
           <div class="dct__info"><small>Mobile</small><b>+91 95188 48804</b><small>Email</small><b>anekkumar9518@gmail.com</b></div></div></div>` + tabs();
       }
       icons();
@@ -794,7 +794,7 @@
 
   /* ---------- Maps ---------- */
   RUN.maps = (el) => {
-    let q = "Noida, Uttar Pradesh";
+    let q = "Betim, Minas Gerais";
     el.innerHTML = `<form class="dmap__bar" data-map-form>${ic("search")}<input name="q" placeholder="Search here" aria-label="Search places" autocomplete="off"></form><div class="dmap"><iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="dbr__off" hidden></div></div>`;
     const fr = qs("iframe", el), off = qs(".dbr__off", el);
     const load = () => {
@@ -816,9 +816,9 @@
     let data = null, err = false;
     const draw = () => {
       if (!online()) { el.innerHTML = bar("Weather") + `<div class="dapp-body">${offline("Weather")}</div>`; icons(); return; }
-      if (!data) { el.innerHTML = bar("Weather") + `<div class="dapp-body"><p class="dempty">${err ? ic("cloud-off") + "Couldn't load the weather. " + `<button type="button" data-wx-retry>Try again</button>` : ic("loader") + "Loading live weather for Noida…"}</p></div>`; icons(); return; }
+      if (!data) { el.innerHTML = bar("Weather") + `<div class="dapp-body"><p class="dempty">${err ? ic("cloud-off") + "Couldn't load the weather. " + `<button type="button" data-wx-retry>Try again</button>` : ic("loader") + "Carregando clima…"}</p></div>`; icons(); return; }
       const c = data.current, d = data.daily;
-      el.innerHTML = bar("Weather") + `<div class="dapp-body dwx"><p class="dwx__place">${ic("map-pin")}Noida</p>
+      el.innerHTML = bar("Weather") + `<div class="dapp-body dwx"><p class="dwx__place">${ic("map-pin")}Localização</p>
         <div class="dwx__now">${ic(w(c.weather_code)[1])}<b>${Math.round(c.temperature_2m)}°</b></div><p class="dwx__cond">${w(c.weather_code)[0]} · feels ${Math.round(c.apparent_temperature)}°</p>
         <div class="dwx__meta"><span>${ic("droplets")}${c.relative_humidity_2m}%</span><span>${ic("wind")}${Math.round(c.wind_speed_10m)} km/h</span></div>
         <ul class="dwx__days">${d.time.map((t, i) => `<li><span>${i === 0 ? "Today" : new Date(t).toLocaleDateString("en-US", { weekday: "short" })}</span>${ic(w(d.weather_code[i])[1])}<b>${Math.round(d.temperature_2m_max[i])}°</b><small>${Math.round(d.temperature_2m_min[i])}°</small></li>`).join("")}</ul>
@@ -829,7 +829,7 @@
       if (!online()) return draw();
       err = false; draw();
       fetch("https://api.open-meteo.com/v1/forecast?latitude=28.5355&longitude=77.391&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FKolkata&forecast_days=6")
-        .then((r) => r.json()).then((j) => { data = j; draw(); const g = qs("#dGlanceWx"); if (g) { g.innerHTML = ic(w(j.current.weather_code)[1]) + Math.round(j.current.temperature_2m) + "° Noida · #1 on Google for 55 keywords"; icons(); } })
+        .then((r) => r.json()).then((j) => { data = j; draw(); const g = qs("#dGlanceWx"); if (g) { g.innerHTML = ic(w(j.current.weather_code)[1]) + Math.round(j.current.temperature_2m) + "° "; icons(); } })
         .catch(() => { err = true; draw(); });
     };
     el.addEventListener("click", (e) => { if (e.target.closest("[data-wx-retry]")) load(); });
@@ -848,7 +848,7 @@
       if (tab === "clock") {
         const n = new Date();
         body = `<div class="dclk__big">${n.getHours()}:${pad(n.getMinutes())}<small>:${pad(n.getSeconds())}</small></div><p class="dclk__date">${n.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</p>
-          <ul class="dclk__zones">${zone("Asia/Kolkata", "Noida")}${zone("Asia/Dubai", "Dubai")}${zone("Europe/London", "London")}${zone("America/New_York", "New York")}</ul>`;
+          <ul class="dclk__zones">${zone("America/Sao_Paulo", "São Paulo")}${zone("America/Manaus", "Manaus")}${zone("Europe/Lisbon", "Lisboa")}${zone("America/New_York", "Nova York")}</ul>`;
       } else if (tab === "sw") {
         const ms = sw.acc + (sw.run ? performance.now() - sw.t0 : 0);
         body = `<div class="dclk__big dclk__big--sw">${fmt(ms)}</div><div class="dclk__btns"><button type="button" data-sw="${sw.run ? "lap" : "reset"}">${sw.run ? "Lap" : "Reset"}</button><button type="button" class="is-main" data-sw="${sw.run ? "stop" : "start"}">${sw.run ? "Stop" : "Start"}</button></div>
@@ -959,7 +959,7 @@
     let dir = null;
     const draw = () => {
       if (dir === "docs") {
-        el.innerHTML = bar("Documents") + `<div class="dapp-body"><a class="dfile" href="assets/cv/Anek-Kumar-CV.pdf" target="_blank" rel="noopener">${ic("file-text")}<span><b>Anek-Kumar-CV.pdf</b><small>PDF · 2 pages · opens in a new tab</small></span></a></div>`;
+        el.innerHTML = bar("Documents") + `<div class="dapp-body"><a class="dfile" href="assets/cv/Lipe-documento.pdf" target="_blank" rel="noopener">${ic("file-text")}<span><b>Anek-Kumar-CV.pdf</b><small>PDF · 2 pages · opens in a new tab</small></span></a></div>`;
       } else if (dir === "dl") {
         el.innerHTML = bar("Downloads") + `<div class="dapp-body"><p class="dempty">${ic("download")}No downloads</p></div>`;
       } else {
