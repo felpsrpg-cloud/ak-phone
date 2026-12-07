@@ -69,7 +69,7 @@
   };
   const isInstalled = (id) => !APPS[id].game || S.installed.includes(id);
   /* apps shown on the home screen (the rest live in the app drawer) */
-  const HOME = ["instagram", "tiktok", "twitch", "shopee", "netflix", "discord", "gmail", "telegram", "reddit", "pinterest", "youtube", "music", "store", "gallery", "maps", "weather"];
+  const HOME = ["instagram", "tiktok", "twitch", "shopee", "netflix", "discord", "gmail", "telegram", "reddit", "pinterest", "videos", "music", "store", "gallery", "maps", "weather"];
   const buzz = (p) => { if (S.vib !== false && navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) { try { navigator.vibrate(p || 8); } catch (e) {} } };
 
   /* ---------- skeleton ---------- */
@@ -175,8 +175,8 @@
   const tick = () => {
     const n = new Date();
     qsa("[data-time]").forEach((e) => { e.textContent = n.getHours() + ":" + pad(n.getMinutes()); });
-    qsa("[data-date-short]").forEach((e) => { e.textContent = n.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); });
-    qsa("[data-date-long]").forEach((e) => { e.textContent = n.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }); });
+    qsa("[data-date-short]").forEach((e) => { e.textContent = n.toLocaleDateString("pt-BR", { weekday: "short", month: "short", day: "numeric" }); });
+    qsa("[data-date-long]").forEach((e) => { e.textContent = n.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }); });
   };
   tick(); setInterval(tick, 10000);
 
@@ -652,10 +652,10 @@
         el.innerHTML = bar("Apps") + `<div class="dapp-body"><ul class="dset">${Object.keys(APPS).filter(isInstalled).sort((a, b) => APPS[a].n.localeCompare(APPS[b].n)).map((id) => `<li class="dset__app"><span class="dapp__ic" style="--c:${APPS[id].c}${APPS[id].f ? ";--f:" + APPS[id].f : ""}">${ic(APPS[id].i)}</span><span class="dset__tx"><b>${APPS[id].n}</b><small>${APPS[id].game ? "Installed from Store" : "System app"}</small></span>${APPS[id].game ? `<button type="button" class="dset__un" data-set-un="${id}">Uninstall</button>` : ""}</li>`).join("")}</ul></div>`;
       } else if (page === "about") {
         el.innerHTML = bar("About phone") + `<div class="dapp-body">
-          <div class="dset__hero">${ic("smartphone")}<b>AK Phone</b><small>A phone simulator built in HTML, CSS and JavaScript by Anek Kumar</small></div>
+          <div class="dset__hero">${ic("smartphone")}<b>Lipe Android</b><small>Aparelho fictício de Lipe, executado no navegador</small></div>
           ${info("Software", "Android-style interface, version 1.0")}${info("Screen", "360 × 780")}${info("Apps", Object.keys(APPS).filter(isInstalled).length + " installed")}
           ${info("Your browser language", navigator.language || "-")}
-          <button type="button" class="dset__info dset__build" data-set-build><small>Build number</small><b>AK1.2026.11</b></button>
+          <button type="button" class="dset__info dset__build" data-set-build><small>Build number</small><b>LIPE.01</b></button>
           <button type="button" class="dset__reset" data-set-reset>Reset phone</button></div>`;
       }
       icons();
