@@ -26,11 +26,11 @@
   const pad = (n) => String(n).padStart(2, "0");
   const online = () => !S.air && S.wifi && navigator.onLine !== false;
 
-  const KEY = "ak-phone-v1";
+  const KEY = "lipe-android-v1";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   const S = Object.assign({
     theme: "dark", wall: 0, bright: 100, vol: 60, wifi: true, bt: true, air: false, dnd: false, torch: false,
-    installed: [], notes: [{ id: 1, t: "Call Anek", b: "Ask about a website + SEO + Meta ads package for the new project." }],
+    installed: [], notes: [],
     dev: false, best2048: 0, vib: true, kb: true, speak: true, best: {},
   }, saved);
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -69,7 +69,7 @@
   };
   const isInstalled = (id) => !APPS[id].game || S.installed.includes(id);
   /* apps shown on the home screen (the rest live in the app drawer) */
-  const HOME = ["store", "assistant", "music", "videos", "gallery", "maps", "weather", "clock", "calc", "settings", "device", "qr", "speed", "notes", "calendar", "files"];
+  const HOME = ["instagram", "tiktok", "twitch", "shopee", "netflix", "discord", "gmail", "telegram", "reddit", "pinterest", "youtube", "music", "store", "gallery", "maps", "weather"];
   const buzz = (p) => { if (S.vib !== false && navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) { try { navigator.vibrate(p || 8); } catch (e) {} } };
 
   /* ---------- skeleton ---------- */
@@ -85,7 +85,7 @@
       <button type="button" class="dlock__hint" id="dUnlock">${ic("fingerprint")}<span>Swipe up or tap to unlock</span></button>
     </div>
     <div class="dhome" id="dHome">
-      <div class="dglance"><b data-date-short></b><span id="dGlanceWx">${ic("map-pin")}Noida · #1 on Google for 55 keywords</span></div>
+      <div class="dglance"><b data-date-short></b><span id="dGlanceWx">${ic("map-pin")}Celular pessoal de Lipe</span></div>
       <div class="dgrid" id="dGrid"></div>
       <button type="button" class="dhome__up" data-drawer aria-label="All apps">${ic("chevron-up")}<span>All apps</span></button>
       <div class="ddock" id="dDock"></div>
@@ -109,7 +109,7 @@
     <div class="dkb" id="dKb" hidden></div>
     <div class="ddim" id="dDim"></div>
     <div class="dpower" id="dPower" hidden><div class="dpower__box" id="dPowerBox"></div></div>
-    <div class="dsos" id="dSos" hidden><div class="dsos__in">${ic("siren")}<b>Emergency</b><p>This phone is a simulator and can't call anyone. In a real emergency, call <strong>112</strong> from your own phone.</p><div class="dsos__info"><small>Phone owner</small><span>Anek Kumar · portfolio phone</span></div><button type="button" class="dsos__close" data-sos-close>Close</button></div></div>
+    <div class="dsos" id="dSos" hidden><div class="dsos__in">${ic("siren")}<b>Emergency</b><p>This phone is a simulator and can't call anyone. In a real emergency, call <strong>112</strong> from your own phone.</p><div class="dsos__info"><small>Phone owner</small><span>Lipe · aparelho fictício</span></div><button type="button" class="dsos__close" data-sos-close>Close</button></div></div>
     <div class="dchg" id="dChg" hidden><div class="dchg__ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="dchg__arc" cx="60" cy="60" r="52"/></svg><b id="dChgPct">0%</b></div><span>${ic("zap")}Charging</span></div>
     <div class="dboot" id="dBoot" hidden><div class="dboot__logo">AK</div><div class="dboot__bar"><i></i></div><small>AK Phone</small></div>
     <div class="doff" id="dOff" hidden></div>
@@ -242,11 +242,7 @@
     if (state !== "lock") return;
     lock.classList.add("is-leaving");
     setTimeout(() => { lock.classList.remove("is-leaving"); state = cur ? "app" : "home"; setVis(); }, reduce ? 0 : 280);
-    if (firstUnlock) {
-      firstUnlock = false;
-      setTimeout(() => notify({ app: "browser", icon: "search", title: "Google", text: "#1 for \"Best Property Advisor in Noida\". Tap to see it live.", go: () => openApp("browser", { search: "best property advisor in noida" }) }), 3500);
-      setTimeout(() => notify({ app: "messages", title: "Anek Kumar", text: "Hi! Want a website that brings you customers?", go: () => openApp("messages") }), 20000);
-    }
+    firstUnlock = false;
   };
   const lockPhone = () => { closeOverlays(); state = "lock"; setVis(); };
   let poweredOff = false;
@@ -496,7 +492,7 @@
         <div class="dntp">
           <p class="dntp__hi">Where to?</p>
           <form class="dntp__search" data-bform>${ic("search")}<input type="search" name="q" placeholder="Search or type web address" aria-label="Search or type web address" autocomplete="off"></form>
-          <div class="dntp__tiles">${Object.keys(SITES).map((k) => `<button type="button" data-bsite="${k}"><span style="--c:${SITES[k].c}">${SITES[k].n[0]}</span>${esc(SITES[k].n)}</button>`).join("")}<button type="button" data-bq="best property advisor in noida"><span style="--c:#e2571f">G</span>Google</button></div>
+          <div class="dntp__tiles">${Object.keys(SITES).map((k) => `<button type="button" data-bsite="${k}"><span style="--c:${SITES[k].c}">${SITES[k].n[0]}</span>${esc(SITES[k].n)}</button>`).join("")}<button type="button" data-bq="fvlpskitty"><span style="--c:#e2571f">G</span>Google</button></div>
         </div>
         <iframe class="dbr__frame" title="Web page inside the phone" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" hidden></iframe>
         <div class="dshot" hidden><img alt="" loading="lazy"></div>
